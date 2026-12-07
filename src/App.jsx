@@ -3,6 +3,7 @@ import { Link, Route, Routes } from 'react-router';
 import Formularz from './Formularz.jsx';
 import ListaSentencji from './ListaSentencji.jsx';
 import SentencjaChwili from './SentencjaChwili.jsx';
+import Szczegoly from './Szczegoly.jsx';
 import { MotywContext } from './MotywContext.js';
 function App() {
  const [lista, setLista] = useState([]);
@@ -46,6 +47,7 @@ function App() {
  <Route path="/" element={<ListaSentencji lista={lista} />} />
  <Route path="/dodaj" element={<Formularz onDodaj={dodaj} />} />
   <Route path="/chwila" element={<SentencjaChwili lista={lista} />} />
+ <Route path="/sentencja/:id" element={<Szczegoly lista={lista} />} />
  </Routes>
  )}
  </MotywContext>
