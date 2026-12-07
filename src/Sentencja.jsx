@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { MotywContext } from './MotywContext.js';
 function Sentencja({ tekst, autor }) {
  const [ulubiona, setUlubiona] = useState(false);
+ const motyw = useContext(MotywContext);
  function przelacz() {
  setUlubiona(!ulubiona);
  }
  return (
- <article className="sentencja">
+ <article className={`sentencja ${motyw}`}>
  <p>{tekst}</p>
  {autor && <p className="autor">— {autor}</p>}
  <button onClick={przelacz}>
